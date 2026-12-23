@@ -1,7 +1,7 @@
 name: Upload to Thunderstore.io
 
 # Thin caller: every bit of logic lives in reusable-thunderstore-upload.yml (the
-# reusable workflow in orax-modding/publish), fetched at the pinned ref together
+# reusable workflow in orax-modding/publish), fetched from master (latest) together
 # with publish-hexium-thunderstore.py. Nothing else to copy from that repo; the project only
 # carries thunderstore.toml beside this file.
 # Template: orax-modding/publish README.md section 3.
@@ -32,7 +32,7 @@ permissions:
 
 jobs:
   upload:
-    uses: orax-modding/publish/.github/workflows/reusable-thunderstore-upload.yml@v0.1
+    uses: orax-modding/publish/.github/workflows/reusable-thunderstore-upload.yml@master
     with:
       # workflow_dispatch input when run manually, release tag otherwise.
       tag: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}

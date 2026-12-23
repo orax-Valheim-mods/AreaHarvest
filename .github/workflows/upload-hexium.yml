@@ -1,7 +1,7 @@
 name: Upload to Hexium.gg
 
 # Thin caller: every bit of logic lives in reusable-hexium-upload.yml (the
-# reusable workflow in orax-modding/publish), fetched at the pinned ref together
+# reusable workflow in orax-modding/publish), fetched from master (latest) together
 # with publish-hexium-thunderstore.py. Nothing else to copy from that repo.
 # Template: orax-modding/publish README.md section 1.
 on:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   upload:
-    uses: orax-modding/publish/.github/workflows/reusable-hexium-upload.yml@v0.1
+    uses: orax-modding/publish/.github/workflows/reusable-hexium-upload.yml@master
     with:
       # workflow_dispatch input when run manually, release tag otherwise.
       tag: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}

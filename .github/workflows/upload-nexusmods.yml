@@ -1,7 +1,7 @@
 name: Upload to Nexus Mods
 
 # Thin caller: every bit of logic lives in reusable-nexusmods-upload.yml (the
-# reusable workflow in orax-modding/publish), fetched at the pinned ref.
+# reusable workflow in orax-modding/publish), fetched from master (latest).
 # Nothing else to copy from that repo. The changelog sent to Nexus is the body
 # of the release being published (git-cliff notes).
 # Template: orax-modding/publish README.md section 2.
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   upload:
-    uses: orax-modding/publish/.github/workflows/reusable-nexusmods-upload.yml@v0.1
+    uses: orax-modding/publish/.github/workflows/reusable-nexusmods-upload.yml@master
     with:
       # workflow_dispatch input when run manually, release tag otherwise.
       tag: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}
